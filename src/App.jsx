@@ -334,7 +334,9 @@ function ConfigTab({ company, reload }) {
     consultoria_activa:company.consultoria_activa||false,
     consultoria_solicitada:company.consultoria_solicitada||false,
     encuesta_frecuencia:company.encuesta_frecuencia||"trimestral",
-    referente_email:company.referente_email||"equipo@ejemplo.com",
+    // Sin referente cargado el select arranca vacío. Nunca poner un mail del equipo acá:
+    // el repo es público y además una empresa nueva quedaba asignada a alguien sin querer.
+    referente_email:company.referente_email||"",
     // Formato: {módulo:[subs visibles]}; null = todo visible. Convierte el formato legacy (array de módulos).
     visible_modules: Array.isArray(company.visible_modules)
       ? Object.fromEntries(company.visible_modules.map(id=>[id,(ALL_MODULES.find(m=>m.id===id)||{subs:[]}).subs]))

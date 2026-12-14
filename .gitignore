@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Estado local del CLI de Supabase — no va al repo (es público)
+supabase/.temp/
