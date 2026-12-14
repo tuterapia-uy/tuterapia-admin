@@ -6,7 +6,7 @@
 -- El paso 8 NO lo es: pisa `companies.visible_modules`. El segundo update reemplaza
 -- el array de `gestion` entero por ["Resumen"], así que se pierde lo que hubiera.
 -- Antes de correrlo conviene sacar copia: select id, name, visible_modules from companies;
--- (al aplicarlo, el único afectado fue EmpresaA: ["Facturación"] → ["Resumen"]).
+-- (al aplicarlo, el único afectado fue una empresa: ["Facturación"] → ["Resumen"]).
 -- ════════════════════════════════════════════════════════════════════════════
 
 begin;

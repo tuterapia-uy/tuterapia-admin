@@ -27,7 +27,7 @@ Hasta que esté la clave nueva, el botón "✉ Recordatorio" va a dar error. Ya 
 ### 1. Base de datos (Supabase) — ✅ hecho (3 nov 2026)
 Aplicada como migración `rediseno_dash_2026`. Verificado: las seis tablas nuevas existen, todas con RLS y sus políticas; las columnas nuevas están en `workshops`, `workshops_recommended` y `content`; el linter de seguridad no tiró nada nuevo.
 
-El paso 8 tocó datos: las once empresas sumaron "Motivos de consulta" a Colaboradores, y EmpresaA pasó Gestión de `["Facturación"]` a `["Resumen"]`. Era el único con Gestión configurada.
+El paso 8 tocó datos: las once empresas sumaron "Motivos de consulta" a Colaboradores, y una empresa pasó Gestión de `["Facturación"]` a `["Resumen"]`. Era el único con Gestión configurada.
 
 ### 2. Admin — ✅ hecho (3 nov 2026)
 El parche ya está aplicado y commiteado en la rama `rediseno-2026` de este repo. El build de Vite pasa limpio.

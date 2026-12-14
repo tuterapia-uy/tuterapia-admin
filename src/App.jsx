@@ -907,7 +907,7 @@ function CuponesEmpresa({ companyId }) {
       </label>
     </div>
     <div style={{fontSize:10.5,color:P.textMuted,marginTop:2}}>El archivo es un código por línea (CSV o txt). Si querés etiquetarlos, <code>codigo;etiqueta</code>. No pongas nombres de personas en la etiqueta.</div>
-    <div style={{fontSize:10.5,color:P.textMuted,marginTop:4}}>Comodín: <code>%</code> reemplaza cualquier texto. <code>#Acme%</code> = todos los que empiezan con #Acme; <code>%acme</code> = todos los que terminan en acme. La sincronización (en modo prueba) muestra qué códigos reales encontró cada comodín. En el dash, cada tipo tiene su tono de verde: el plan es el más intenso.</div>
+    <div style={{fontSize:10.5,color:P.textMuted,marginTop:4}}>Comodín: <code>%</code> reemplaza cualquier texto. <code>#acme%</code> = todos los que empiezan con #acme; <code>%acme</code> = todos los que terminan en acme. La sincronización (en modo prueba) muestra qué códigos reales encontró cada comodín. En el dash, cada tipo tiene su tono de verde: el plan es el más intenso.</div>
   </div>;
 }
 

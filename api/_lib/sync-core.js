@@ -21,7 +21,7 @@ export async function loadPlatformCodes(conn) {
   return rows.map((r) => String(r.codigo ?? ""));
 }
 
-// "#Acme%" → /^#Acme[\s\S]*$/i. Primero se escapan los caracteres especiales de regex
+// "#acme%" → /^#acme[\s\S]*$/i. Primero se escapan los caracteres especiales de regex
 // (ni "%" ni "_" lo son, así que sobreviven) y recién después se traducen los comodines.
 const likeToRegExp = (pat) =>
   new RegExp("^" + pat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, "[\\s\\S]*").replace(/_/g, "[\\s\\S]") + "$", "i");
@@ -29,7 +29,7 @@ const likeToRegExp = (pat) =>
 /**
  * Traduce los cupones cargados en el admin a los códigos reales de la plataforma.
  * - "#bienestarQ"  → exacto (sin distinguir mayúsculas; se ignoran espacios de más)
- * - "#Acme%"   → comodín: todos los que empiezan con #Acme ("%" = cualquier texto)
+ * - "#acme%"   → comodín: todos los que empiezan con #acme ("%" = cualquier texto)
  *
  * El match se hace acá en memoria, no en la plataforma. Antes era una consulta por cupón:
  * 65 cupones = 65 viajes de ida y vuelta, y encima `WHERE TRIM(codigo) = ?` no puede usar el
@@ -59,7 +59,7 @@ export function resolveCodes(platformCodes, entries) {
     const hits = all.filter((c) => (isPattern ? rx.test(c.trimmed) : c.trimmed.toLowerCase() === low));
     if (!hits.length) { unknown.push(code); continue; }
     if (isPattern) matched[code] = hits.map((c) => c.raw);
-    // Un código exacto gana sobre un comodín (ej. #BienestarAcme no es un caso particular de #Acme%)
+    // Un código exacto gana sobre un comodín (ej. #BienestarAcme no es un caso particular de #acme%)
     for (const c of hits) if (!kindOf[c.raw] || !isPattern) kindOf[c.raw] = e.kind || "plan";
   }
   return { codes: Object.keys(kindOf), kindOf, unknown, matched };
